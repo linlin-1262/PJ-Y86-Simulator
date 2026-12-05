@@ -240,14 +240,6 @@ class Y86Simulator:
                           I_PUSHQ, I_POPQ, I_CALL, I_RET):
             aluB = self.valB
 
-        if self.icode in (I_ALU, I_RMMOVQ, I_MRMOVQ,
-                          I_PUSHQ, I_POPQ, I_CALL, I_RET):
-            aluB = self.valB
-
-        if self.icode in (I_ALU, I_RMMOVQ, I_MRMOVQ,
-                          I_PUSHQ, I_POPQ, I_CALL, I_RET):
-            aluB = self.valB
-
         #计算valE
         if self.icode == I_ALU:
             a = self.sign_extend(aluA)
@@ -313,8 +305,8 @@ class Y86Simulator:
         
         # TODO: 请在此处实现寄存器写回的完整逻辑
         #异常检查
-        push_address_error = self.STAT == ADR and self.icode == I_PUSHQ
-        if self.STAT != AOK and not push_address_error:
+        stack_write_adr = self.STAT == ADR and self.icode in (I_PUSHQ, I_CALL)
+        if self.STAT != AOK and not stack_write_adr:
             return
 
         # 选择 valE 的写入目标
